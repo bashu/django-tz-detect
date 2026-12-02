@@ -57,6 +57,7 @@ dev = [
 [tool.hatch]
 metadata.hooks.fancy-pypi-readme.content-type = "text/x-rst"
 metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.rst" }, { text = "\n" }, { path = "CHANGES.rst" } ]
+build.exclude = [ "src/tz_detect/static/tz_detect/ts" ]
 build.targets.wheel.packages = [ "src/tz_detect" ]
 build.targets.sdist.only-include = [ "src", "CHANGES.rst", "README.rst" ]
 

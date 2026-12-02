@@ -33,6 +33,17 @@ check: lint typecheck test
 build:
     uv build
 
+static := "src/tz_detect/static/tz_detect"
+
+# Rebuild the minified JS (needs the minify CLI: https://github.com/tdewolff/minify).
+minify:
+    minify -o {{ static }}/js/tzdetect.min.js {{ static }}/js/tzdetect.js
+
+# Compile the TypeScript source to js/tzdetect.js, then minify (needs tsc: https://www.typescriptlang.org).
+tsc:
+    tsc -p .
+    just minify
+
 # Remove build artifacts and caches.
 clean:
     rm -rf dist .pytest_cache .mypy_cache .ruff_cache .tox
