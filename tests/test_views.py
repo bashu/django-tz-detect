@@ -10,7 +10,9 @@ from django.http import HttpResponse
 from django.urls import reverse
 from django.utils.timezone import activate
 from django.utils.timezone import deactivate
+from django.utils.timezone import get_current_timezone
 from django.utils.timezone import get_current_timezone_name
+from django.utils.timezone import now
 
 import pytest
 
@@ -58,6 +60,11 @@ def make_request(rf, url_set):
             {"timezone": "Etc/GMT 3", "offset": "-180"},
             -180,
             id="invalid-timezone-fallback",
+        ),
+        pytest.param(
+            {"timezone": "../etc/passwd", "offset": "-180"},
+            -180,
+            id="malformed-timezone-fallback",
         ),
     ],
 )
@@ -129,6 +136,29 @@ def test_middleware_invalid_timezone_string(make_request):
     assert get_current_timezone_name() == default_tz_name
     assert not hasattr(request, "timezone_active")
     assert TZ_SESSION_KEY not in request.session
+
+
+def test_middleware_timezone_offset(make_request):
+    request = make_request(method="get")
+    request.session[TZ_SESSION_KEY] = 300
+
+    TimezoneMiddleware(get_response).process_request(request)
+
+    # Some zone is at UTC-5 all year round (EST in winter, CDT in summer).
+    assert now().astimezone(get_current_timezone()).utcoffset() == timedelta(hours=-5)
+    assert request.timezone_active is True
+
+
+def test_middleware_nothing_stored(make_request):
+    request = make_request(method="get")
+    default_tz_name = get_current_timezone_name()
+    # Simulate a timezone left active by a previous request on this thread.
+    activate(ZoneInfo("Asia/Tokyo"))
+
+    TimezoneMiddleware(get_response).process_request(request)
+
+    assert get_current_timezone_name() == default_tz_name
+    assert not hasattr(request, "timezone_active")
 
 
 def test_middleware_form_datetime_offset(make_request):
