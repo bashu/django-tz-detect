@@ -1,6 +1,11 @@
 Changes
 -------
 
+0.7.3 (WIP)
+~~~~~~~~~~~
+
+* Added a ``justfile`` with common development commands.
+
 0.7.2 (2026-11-13)
 ~~~~~~~~~~~~~~~~~~
 
