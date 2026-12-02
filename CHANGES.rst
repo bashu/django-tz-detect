@@ -1,10 +1,12 @@
 Changes
 -------
 
-0.7.3 (WIP)
-~~~~~~~~~~~
+0.7.3 (2026-12-02)
+~~~~~~~~~~~~~~~~~~
 
 * Added a ``justfile`` with common development commands.
+* Fixed a stored UTC offset of ``0`` being ignored: the timezone was never
+  activated and the detection script posted again on every page.
 
 0.7.2 (2026-11-13)
 ~~~~~~~~~~~~~~~~~~

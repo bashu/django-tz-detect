@@ -138,14 +138,22 @@ def test_middleware_invalid_timezone_string(make_request):
     assert TZ_SESSION_KEY not in request.session
 
 
-def test_middleware_timezone_offset(make_request):
+@pytest.mark.parametrize(
+    ("js_offset_minutes", "expected"),
+    [
+        # Some zone is at UTC-5 all year round (EST in winter, CDT in summer).
+        pytest.param(300, timedelta(hours=-5), id="offset"),
+        # 0 is falsy, but it is a real offset, not "nothing stored".
+        pytest.param(0, timedelta(0), id="zero-offset"),
+    ],
+)
+def test_middleware_timezone_offset(make_request, js_offset_minutes, expected):
     request = make_request(method="get")
-    request.session[TZ_SESSION_KEY] = 300
+    request.session[TZ_SESSION_KEY] = js_offset_minutes
 
     TimezoneMiddleware(get_response).process_request(request)
 
-    # Some zone is at UTC-5 all year round (EST in winter, CDT in summer).
-    assert now().astimezone(get_current_timezone()).utcoffset() == timedelta(hours=-5)
+    assert now().astimezone(get_current_timezone()).utcoffset() == expected
     assert request.timezone_active is True
 
 
