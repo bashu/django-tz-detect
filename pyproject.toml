@@ -4,7 +4,7 @@ requires = [ "hatch-fancy-pypi-readme>=24.1", "hatchling>=1.27" ]
 
 [project]
 name = "django-tz-detect"
-version = "0.7.2"
+version = "0.7.3"
 description = "Automatic user timezone detection for django"
 license = "MIT"
 license-files = [ "LICENSE" ]
@@ -42,16 +42,16 @@ urls.homepage = "https://github.com/bashu/django-tz-detect/"
 
 [dependency-groups]
 dev = [
-  "coverage==7.17.2",
+  "coverage==7.17.5",
   "django-stubs[compatible-mypy]==6.1.2",
   "django-upgrade==1.33.0",
-  "djlint==1.49.10",
+  "djlint==1.54.2",
   "mypy==2.4.1",
   "pre-commit==4.7.0",
   "pytest==9.2.0",
   "pytest-django==4.14.0",
   "pytest-sugar==1.1.1",
-  "ruff==0.17.4",
+  "ruff==0.17.6",
 ]
 
 [tool.hatch]
@@ -153,7 +153,7 @@ keep_full_version = true
 # ==== mypy ====
 [tool.mypy]
 ignore_missing_imports = true
-python_version = "3.15"
+python_version = "3.11"
 check_untyped_defs = true
 warn_redundant_casts = true
 warn_unused_ignores = true

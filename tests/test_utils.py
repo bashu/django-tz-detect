@@ -3,6 +3,7 @@ from datetime import datetime
 
 import pytest
 
+from tz_detect import utils
 from tz_detect.utils import convert_header_name
 from tz_detect.utils import offset_to_timezone
 
@@ -74,6 +75,14 @@ def test_offset_to_timezone_hourly(js_offset_hours, expected_tzs):
 )
 def test_offset_to_timezone(js_offset_minutes, now, expected):
     assert str(offset_to_timezone(js_offset_minutes, now=now)) == expected
+
+
+@pytest.mark.parametrize("country", ["CH", "ch"])
+def test_offset_to_timezone_country_priority(monkeypatch, country):
+    # Without Switzerland first, UTC+1 in winter matches a German zone.
+    monkeypatch.setattr(utils, "TZ_DETECT_COUNTRIES", (country,))
+
+    assert str(offset_to_timezone(-60, now=WINTER)) == "Europe/Zurich"
 
 
 @pytest.mark.parametrize(

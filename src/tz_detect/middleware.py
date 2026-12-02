@@ -12,7 +12,7 @@ from .utils import offset_to_timezone
 class TimezoneMiddleware(MiddlewareMixin):
     def process_request(self, request: HttpRequest) -> None:
         tz = request.session.get(TZ_SESSION_KEY)
-        if tz:
+        if tz is not None:
             if self._try_to_set_timezone(tz):
                 # ``request.timezone_active`` is used in the template tag
                 # to detect if the timezone has been activated
