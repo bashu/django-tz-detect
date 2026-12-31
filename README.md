@@ -11,7 +11,7 @@
 | src/tz\_detect/templatetags/\_\_init\_\_.py |        0 |        0 |    100% |           |
 | src/tz\_detect/templatetags/tz\_detect.py   |       11 |        0 |    100% |           |
 | src/tz\_detect/urls.py                      |        3 |        0 |    100% |           |
-| src/tz\_detect/utils.py                     |       71 |        5 |     93% |42-43, 98, 114-115 |
+| src/tz\_detect/utils.py                     |       71 |        5 |     93% |42-43, 98, 115-116 |
 | src/tz\_detect/views.py                     |       23 |        0 |    100% |           |
 | **TOTAL**                                   |  **136** |    **5** | **96%** |           |
 
