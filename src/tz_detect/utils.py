@@ -103,7 +103,8 @@ def offset_to_timezone(offset: int, now: datetime | None = None) -> ZoneInfo:
     # Helper: timezone offset in minutes, at the moment ``now``
     def get_tz_offset(tz: ZoneInfo) -> float:
         utcoffset = now.astimezone(tz).utcoffset()
-        assert utcoffset is not None  # An aware datetime always has an offset.
+        # An aware datetime always has an offset; the assert only narrows the type.
+        assert utcoffset is not None  # nosec B101
         return utcoffset.total_seconds() / 60
 
     def get_zones() -> Iterator[ZoneInfo]:
